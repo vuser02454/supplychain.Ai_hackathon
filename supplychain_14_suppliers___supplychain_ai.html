@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SupplyChain.AI - Suppliers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary-container": "#003043",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#009ed5",
+                        "primary": "#ffb4a3",
+                        "on-primary-fixed": "#3d0700",
+                        "outline": "#aa8982",
+                        "secondary-container": "#3f465c",
+                        "primary-container": "#ff5c35",
+                        "on-primary-container": "#5a0e00",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-container": "#adb4ce",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-tint": "#ffb4a3",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#283044",
+                        "outline-variant": "#5b413a",
+                        "on-primary-fixed-variant": "#8a1c00",
+                        "on-tertiary": "#00354a",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#ffb4a3",
+                        "on-error": "#690005",
+                        "background": "#051424",
+                        "surface": "#051424",
+                        "inverse-primary": "#b52701",
+                        "tertiary": "#7bd0ff",
+                        "surface-variant": "#273647",
+                        "secondary": "#bec6e0",
+                        "on-surface": "#d4e4fa",
+                        "on-background": "#d4e4fa",
+                        "surface-container-lowest": "#010f1f",
+                        "inverse-on-surface": "#233143",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "inverse-surface": "#d4e4fa",
+                        "on-primary": "#621100",
+                        "surface-container": "#122131",
+                        "surface-dim": "#051424",
+                        "primary-fixed": "#ffdad2",
+                        "on-surface-variant": "#e3beb6",
+                        "on-tertiary-fixed": "#001e2c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "container-max": "1440px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "label-mono": ["JetBrains Mono"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-mono": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ambient-shadow { box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.5); }
+        .ai-glow { box-shadow: 0 0 15px rgba(123, 208, 255, 0.15); border: 1px solid rgba(123, 208, 255, 0.3); }
+        .tab-active { border-bottom: 2px solid #ff5c35; color: #ffb4a3; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest docked full-height left-0 w-64 shadow-sm flex flex-col h-full py-6 border-r border-outline-variant hidden md:flex shrink-0">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container leading-tight">SupplyChain.AI</h1>
+<p class="text-[10px] text-secondary uppercase tracking-wider">Enterprise Intelligence</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container hover:bg-[#ff7a59] text-white rounded-lg py-3 flex items-center justify-center gap-2 transition-colors scale-95 active:scale-90 font-headline-md text-sm font-semibold">
+<span class="material-symbols-outlined text-lg">add</span>
+                New Order
+            </button>
+</div>
+<ul class="flex-1 px-3 space-y-1 overflow-y-auto">
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90" href="#"><span class="material-symbols-outlined">dashboard</span><span class="font-label-mono text-label-mono">Dashboard</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90" href="#"><span class="material-symbols-outlined">shopping_cart</span><span class="font-label-mono text-label-mono">Orders</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90" href="#"><span class="material-symbols-outlined">inventory_2</span><span class="font-label-mono text-label-mono">Inventory</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary bg-surface-container-high dark:bg-surface-container-highest" href="#"><span class="material-symbols-outlined">factory</span><span class="font-label-mono text-label-mono">Suppliers</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90" href="#"><span class="material-symbols-outlined">psychology</span><span class="font-label-mono text-label-mono">AI Insights</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-mono text-label-mono">Settings</span></a></li>
+</ul>
+<div class="px-3 mt-auto pt-4 border-t border-outline-variant/30">
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#"><span class="material-symbols-outlined text-xl">help</span><span class="font-label-mono text-label-mono">Support</span></a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#"><span class="material-symbols-outlined text-xl">account_circle</span><span class="font-label-mono text-label-mono">Account</span></a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant flat no shadows flex justify-between items-center px-margin-desktop h-20 w-full shrink-0">
+<div class="flex items-center gap-8">
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface hover:text-primary-container transition-all focus:ring-2 focus:ring-primary-container rounded p-1">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase tracking-wider hover:text-primary-container transition-all" href="#">Global View</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase tracking-wider hover:text-primary-container transition-all" href="#">Analytics</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase tracking-wider hover:text-primary-container transition-all" href="#">Reports</a>
+</div>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden lg:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Search suppliers, locations, tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-primary font-label-mono text-label-mono border border-primary px-4 py-2 rounded hover:bg-primary/10 transition-colors">Restock Approval</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-all"><span class="material-symbols-outlined">settings</span></button>
+<button class="text-on-surface-variant hover:text-primary-container transition-all"><span class="material-symbols-outlined">apps</span></button>
+<img alt="Business Owner Avatar" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular avatar placeholder image with a dark background and light initials, typical for a user profile in an enterprise dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSHFYGOC1zAptk0BBWZ9vC3xpgGMm3lbMfg1PJZun_JbuPDsn4lH5-DsCRzAdLFaFPJfUcpIJJk7xlRv9ewes2yqja75fOsAznNR5EFdWA-sPfuJIGMABVY_RCgstbEcsnJp3LX4LIWH743_tnJfJDkliVD1j4g0qd43t2Qz29US0iwoQ1kSEUuui3vwmVzRa9zAdfphQEek7zq-vpJS_8I1fx5mIoU-jRuC41TGgIvs5Co0YSu9Mk"/>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter bg-background">
+<div class="max-w-[1440px] mx-auto space-y-8">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-background">Supplier Management</h2>
+<p class="text-secondary mt-1">Manage global partners and AI-vetted sources.</p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label-mono text-label-mono hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                        </button>
+<button class="flex-1 md:flex-none px-4 py-2 rounded bg-primary-container text-white font-label-mono text-label-mono hover:bg-[#ff7a59] transition-colors flex items-center justify-center gap-2" onclick="document.getElementById('addSupplierModal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-sm">add</span> Add Personal Supplier
+                        </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-6 border-b border-outline-variant/30">
+<button class="pb-3 px-1 font-headline-md text-sm font-semibold tab-active flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">verified</span>
+                        Verified Suppliers (AI Vetted)
+                    </button>
+<button class="pb-3 px-1 font-headline-md text-sm font-semibold text-secondary hover:text-on-background transition-colors">
+                        My Suppliers
+                    </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Supplier List (Spans 8) -->
+<div class="lg:col-span-8 space-y-4">
+<!-- Supplier Card 1 -->
+<div class="bg-surface rounded-lg p-6 border border-outline-variant/50 ambient-shadow hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-headline-md text-lg font-bold flex items-center gap-2">Shenzhen TechCorp <span class="material-symbols-outlined text-tertiary text-sm" title="AI Vetted">verified</span></h3>
+<p class="text-secondary text-sm">Electronics Components • Shenzhen, CN</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 rounded bg-surface-container-high text-tertiary font-label-mono text-[10px] border border-tertiary/30 mb-1">98% RELIABILITY</span>
+<p class="text-xs text-secondary">Tier 1 Partner</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 py-4 border-y border-outline-variant/30 mb-4">
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Avg Lead Time</p>
+<p class="font-headline-md text-on-surface">14 Days</p>
+</div>
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Defect Rate</p>
+<p class="font-headline-md text-on-surface">0.02%</p>
+</div>
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Active Orders</p>
+<p class="font-headline-md text-on-surface">12</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">psychology</span> AI Note: Consistently beating delivery estimates.</p>
+<button class="text-primary hover:text-primary-container font-label-mono text-xs uppercase tracking-wide flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">View Details <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+<!-- Supplier Card 2 -->
+<div class="bg-surface rounded-lg p-6 border border-outline-variant/50 ambient-shadow hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">package</span>
+</div>
+<div>
+<h3 class="font-headline-md text-lg font-bold flex items-center gap-2">Nordic Packaging Solutions <span class="material-symbols-outlined text-tertiary text-sm" title="AI Vetted">verified</span></h3>
+<p class="text-secondary text-sm">Sustainable Materials • Oslo, NO</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 rounded bg-surface-container-high text-primary font-label-mono text-[10px] border border-primary/30 mb-1">92% RELIABILITY</span>
+<p class="text-xs text-secondary">Tier 2 Partner</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 py-4 border-y border-outline-variant/30 mb-4">
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Avg Lead Time</p>
+<p class="font-headline-md text-on-surface">21 Days</p>
+</div>
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Defect Rate</p>
+<p class="font-headline-md text-on-surface">0.15%</p>
+</div>
+<div>
+<p class="text-secondary text-xs uppercase tracking-wide mb-1">Active Orders</p>
+<p class="font-headline-md text-on-surface">4</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">psychology</span> AI Note: Potential weather delays expected next week.</p>
+<button class="text-primary hover:text-primary-container font-label-mono text-xs uppercase tracking-wide flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">View Details <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Insights & Maps (Spans 4) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- AI Recommendation Panel -->
+<div class="bg-surface-container-high rounded-xl p-6 ai-glow relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-tertiary">psychology</span>
+</div>
+<h3 class="font-headline-md text-on-background flex items-center gap-2 mb-4 relative z-10">
+<span class="material-symbols-outlined text-tertiary">hub</span> Network Optimization
+                            </h3>
+<div class="space-y-4 relative z-10">
+<div class="bg-surface/50 p-4 rounded border border-outline-variant/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-label-mono text-tertiary uppercase">Opportunity Detected</span>
+<span class="text-xs bg-tertiary/20 text-tertiary px-2 py-0.5 rounded">High Confidence</span>
+</div>
+<p class="text-sm text-on-surface mb-3">Consolidating shipping from <strong>Shenzhen TechCorp</strong> and secondary suppliers in Guangdong could reduce transit costs by 14%.</p>
+<button class="text-primary font-label-mono text-xs uppercase hover:underline">Review Proposal</button>
+</div>
+</div>
+</div>
+<!-- Global Supplier Map Placeholder -->
+<div class="bg-surface rounded-xl p-4 border border-outline-variant/50 ambient-shadow h-64 relative flex flex-col">
+<h3 class="font-headline-md text-sm text-on-background mb-2">Supplier Distribution</h3>
+<div class="flex-1 bg-surface-container-lowest rounded border border-outline-variant/30 relative overflow-hidden flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-screen" data-alt="A stylized, dark-mode global map with glowing dots indicating supplier locations across different continents. Connecting lines suggest supply chain routes. The aesthetic is high-tech, clinical, and data-driven, fitting an enterprise intelligence dashboard." data-location="Global" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGosXnrPPZFfo8tU476D6tjTDSdN1_VGIrku91wiFbblQUX0uGz2fxUHr8tpPKZHM2prHcwdn6dKla7Mf-VwkM7FilRgPygqz050uXubP45f6jjyrfbtoZtBqiJLvcPrwxg6YnDZwdm6VEjthOKaO4eValB8p3b2AwPpTCZaNS7OV7W50P7uav53EpbTfO1bDaaGs0g8-K44r245mz32xMrXw0V-6iOkc-zHKhPcAIaaxyAxoZT13M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<span class="relative z-10 text-secondary text-xs font-label-mono bg-surface/80 px-2 py-1 rounded">Interactive Map Offline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal: Add Personal Supplier -->
+<div class="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="addSupplierModal">
+<div class="bg-surface rounded-xl border border-outline-variant ambient-shadow w-full max-w-lg overflow-hidden flex flex-col max-h-[921px]">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-lg text-headline-lg-mobile text-on-background">Add Personal Supplier</h3>
+<button class="text-on-surface-variant hover:text-on-background transition-colors" onclick="document.getElementById('addSupplierModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 overflow-y-auto">
+<form class="space-y-5">
+<div>
+<label class="block text-sm font-label-mono text-secondary mb-2 uppercase">Supplier Name</label>
+<input class="w-full bg-[#1E293B] border border-outline-variant rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Enter company name" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-label-mono text-secondary mb-2 uppercase">Primary Contact</label>
+<input class="w-full bg-[#1E293B] border border-outline-variant rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Name" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-label-mono text-secondary mb-2 uppercase">Email</label>
+<input class="w-full bg-[#1E293B] border border-outline-variant rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="contact@supplier.com" type="email"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-label-mono text-secondary mb-2 uppercase">Supplier Type / Category</label>
+<select class="w-full bg-[#1E293B] border border-outline-variant rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors appearance-none">
+<option>Raw Materials</option>
+<option>Components</option>
+<option>Packaging</option>
+<option>Logistics / Freight</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-label-mono text-secondary mb-2 uppercase">Location (City, Country)</label>
+<input class="w-full bg-[#1E293B] border border-outline-variant rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="e.g., Taipei, TW" type="text"/>
+</div>
+</form>
+</div>
+<div class="p-6 border-t border-outline-variant/30 bg-surface-container-low flex justify-end gap-3">
+<button class="px-5 py-2.5 rounded border border-outline-variant text-on-surface font-label-mono text-sm hover:bg-surface-variant transition-colors" onclick="document.getElementById('addSupplierModal').classList.add('hidden')">Cancel</button>
+<button class="px-5 py-2.5 rounded bg-primary-container text-white font-label-mono text-sm hover:bg-[#ff7a59] transition-colors shadow-lg shadow-primary-container/20">Save Supplier</button>
+</div>
+</div>
+</div>
+</body></html>
