@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Payment Gateway & Settlement — SupplyChain.AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #051424;
+            color: #d4e4fa;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .geist { font-family: 'Geist', sans-serif; }
+        .glass-panel {
+            background: rgba(18, 33, 49, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(91, 65, 58, 0.35);
+        }
+        .payment-method.active {
+            border-color: #ff5c35;
+            background: rgba(255, 92, 53, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-[#ff5c35] selection:text-white">
+
+    <!-- Side Navigation Bar -->
+    <nav class="hidden md:flex flex-col h-screen py-6 border-r border-[#5b413a]/30 bg-[#010f1f] w-64 fixed left-0 top-0 shadow-sm z-20">
+        <a href="supplychain_4_dashboard___supplychain_ai.html" class="px-6 mb-8 flex items-center space-x-3 text-decoration-none">
+            <div class="w-8 h-8 rounded-lg bg-[#ff5c35] flex items-center justify-center text-white">
+                <span class="material-symbols-outlined text-sm font-bold">domain</span>
+            </div>
+            <div>
+                <h1 class="geist font-bold text-lg text-[#ff5c35] tracking-wider">SupplyChain.AI</h1>
+                <p class="mono text-[10px] text-[#bec6e0] opacity-70">Enterprise Intelligence</p>
+            </div>
+        </a>
+        <div class="px-4 mb-6">
+            <button onclick="window.location.href='supplychain_8_orders___supplychain_ai.html'" class="w-full bg-[#ff5c35] hover:bg-[#b52701] text-white py-3 px-4 rounded-lg geist font-bold text-sm flex items-center justify-center space-x-2 transition-all shadow-lg shadow-[#ff5c35]/20">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>New Order</span>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-4 space-y-2">
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_4_dashboard___supplychain_ai.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="mono text-xs">Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_8_orders___supplychain_ai.html">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="mono text-xs">Orders</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_3_inventory___supplychain_ai.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="mono text-xs">Inventory</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_14_suppliers___supplychain_ai.html">
+                <span class="material-symbols-outlined">factory</span>
+                <span class="mono text-xs">Suppliers</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_13_ai_recommendation___supplychai.html">
+                <span class="material-symbols-outlined">psychology</span>
+                <span class="mono text-xs">AI Insights</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#ff5c35] font-bold border-r-4 border-[#ff5c35] bg-[#273647]" href="supplychain_payment_gateway.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+                <span class="mono text-xs">Payments & Escrow</span>
+            </a>
+        </div>
+        <div class="mt-auto px-4 pt-4 border-t border-[#5b413a]/30 space-y-2">
+            <a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#bec6e0] opacity-70 hover:bg-[#273647] transition-colors" href="supplychain_2_login___supplychain_ai.html">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="mono text-xs">Sign Out</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col md:ml-64 w-full min-h-screen">
+        <!-- Top App Bar -->
+        <header class="flex justify-between items-center px-6 md:px-10 h-20 w-full bg-[#051424] z-10 sticky top-0 border-b border-[#5b413a]/30">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#7bd0ff]">verified_user</span>
+                    <h2 class="geist font-bold text-lg text-white">B2B Settlement Gateway</h2>
+                </div>
+                <span class="mono text-[11px] bg-emerald-950/80 text-emerald-400 border border-emerald-800/80 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    256-BIT SSL ENCRYPTED
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="window.location.href='supplychain_4_dashboard___supplychain_ai.html'" class="text-xs mono text-[#bec6e0] hover:text-white px-3 py-1.5 rounded border border-[#5b413a]/50 flex items-center gap-1.5 transition-colors">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Return to Dashboard
+                </button>
+            </div>
+        </header>
+
+        <!-- Checkout Canvas -->
+        <div class="p-6 md:p-10 flex-1 overflow-y-auto max-w-7xl w-full mx-auto">
+            <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="geist font-extrabold text-2xl md:text-3xl text-white">Invoice Settlement & Freight Escrow</h1>
+                    <p class="text-sm text-[#bec6e0] mt-1">Invoice Reference: <span class="mono text-[#7bd0ff] font-semibold">#INV-2026-8942-AP</span> | Vendor: Apex Precision Machining Ltd.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="alert('Downloading Official Tax Invoice & Compliance Manifest PDF...')" class="px-4 py-2 rounded-lg bg-[#122131] hover:bg-[#1c2b3c] border border-[#5b413a]/40 text-xs mono text-[#d4e4fa] flex items-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        Download Invoice PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Checkout Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left: Payment Method Selection (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Payment Methods Picker -->
+                    <div class="glass-panel rounded-xl p-6">
+                        <h3 class="geist font-bold text-base text-white mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[#ff5c35]">account_balance_wallet</span>
+                            Select Payment Method
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            <!-- Option 1: ACH / Wire -->
+                            <div onclick="selectMethod('ach')" id="method-ach" class="payment-method active cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="material-symbols-outlined text-[#7bd0ff]">account_balance</span>
+                                    <span class="mono text-[10px] text-emerald-400 font-bold">0% FEE</span>
+                                </div>
+                                <h4 class="font-bold text-sm text-white">ACH / Wire</h4>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Direct Bank Transfer</p>
+                            </div>
+
+                            <!-- Option 2: Corporate Card -->
+                            <div onclick="selectMethod('card')" id="method-card" class="payment-method cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="material-symbols-outlined text-[#ff5c35]">credit_card</span>
+                                    <span class="mono text-[10px] text-[#bec6e0]">INSTANT</span>
+                                </div>
+                                <h4 class="font-bold text-sm text-white">Corporate Card</h4>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Visa / MC / Amex</p>
+                            </div>
+
+                            <!-- Option 3: Smart Escrow -->
+                            <div onclick="selectMethod('escrow')" id="method-escrow" class="payment-method cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="material-symbols-outlined text-amber-400">lock_clock</span>
+                                    <span class="mono text-[10px] text-amber-400 font-bold">SECURE</span>
+                                </div>
+                                <h4 class="font-bold text-sm text-white">Smart Escrow</h4>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Release upon Delivery</p>
+                            </div>
+                        </div>
+
+                        <!-- Form details -->
+                        <div id="payment-form-details" class="space-y-4 pt-2 border-t border-[#5b413a]/30">
+                            <div>
+                                <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Corporate Routing Number</label>
+                                <input type="text" value="021000021 (JPMorgan Chase Treasury)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Account Number</label>
+                                    <input type="password" value="883920194829" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                                </div>
+                                <div>
+                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Tax EIN / VAT ID</label>
+                                    <input type="text" value="US-84-9201847" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Escrow Protection Guarantee -->
+                    <div class="glass-panel rounded-xl p-5 flex items-start gap-4 border-l-4 border-l-[#7bd0ff]">
+                        <span class="material-symbols-outlined text-[#7bd0ff] text-2xl mt-0.5">shield_with_heart</span>
+                        <div>
+                            <h4 class="geist font-bold text-sm text-white">SupplyChain.AI Automated Settlement Shield</h4>
+                            <p class="text-xs text-[#bec6e0] mt-1 leading-relaxed">
+                                Funds remain locked in institutional escrow until freight milestone GPS confirmation and IoT barcode check-in at destination dock (Facility WH-CHICAGO-04).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary & Pay Button (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-panel rounded-xl p-6">
+                        <div class="flex items-center justify-between pb-4 border-b border-[#5b413a]/40 mb-4">
+                            <h3 class="geist font-bold text-base text-white">Order Breakdown</h3>
+                            <span class="mono text-xs text-[#bec6e0]">PO #8942-RESTOCK</span>
+                        </div>
+
+                        <!-- Item list -->
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between items-center text-sm">
+                                <div>
+                                    <p class="text-white font-medium">Rotary Actuator Core (SKU-892)</p>
+                                    <p class="mono text-[11px] text-[#bec6e0]">Qty: 1,500 units @ $42.00</p>
+                                </div>
+                                <span class="mono text-white font-semibold">$63,000.00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <div>
+                                    <p class="text-white font-medium">B2B Expedited Air Freight</p>
+                                    <p class="mono text-[11px] text-[#bec6e0]">Carrier: DHL Global Forwarding</p>
+                                </div>
+                                <span class="mono text-white font-semibold">$4,850.00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <div>
+                                    <p class="text-white font-medium">Customs & Import Duties (US Port)</p>
+                                    <p class="mono text-[11px] text-[#bec6e0]">Harmonized Tariff 8479.90</p>
+                                </div>
+                                <span class="mono text-white font-semibold">$2,180.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Total calculation -->
+                        <div class="pt-4 border-t border-[#5b413a]/40 space-y-2 mb-6">
+                            <div class="flex justify-between text-xs text-[#bec6e0]">
+                                <span>Subtotal</span>
+                                <span class="mono">$70,030.00</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-emerald-400">
+                                <span>Autonomous Volume Discount (4.5%)</span>
+                                <span class="mono">-$3,150.00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-lg font-bold text-white pt-2 border-t border-[#5b413a]/30">
+                                <span class="geist">Total Authorized</span>
+                                <span class="mono text-[#ff5c35] text-2xl font-black">$66,880.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Pay Button -->
+                        <button onclick="executePayment()" id="pay-btn" class="w-full bg-[#ff5c35] hover:bg-[#b52701] text-white py-4 rounded-xl geist font-bold text-base flex items-center justify-center gap-2 shadow-xl shadow-[#ff5c35]/25 transition-all transform active:scale-[0.98] cursor-pointer">
+                            <span class="material-symbols-outlined">lock</span>
+                            <span>Authorize & Release $66,880.00</span>
+                        </button>
+                        <p class="text-center mono text-[11px] text-[#bec6e0]/70 mt-3 flex items-center justify-center gap-1">
+                            <span class="material-symbols-outlined text-xs">lock</span>
+                            Encrypted by SupplyChain.AI Multi-Party Compute
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-8 text-center border border-emerald-500/50 shadow-2xl shadow-emerald-500/20 animate-scaleIn">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center mx-auto mb-4 text-emerald-400">
+                <span class="material-symbols-outlined text-3xl">check_circle</span>
+            </div>
+            <h3 class="geist font-extrabold text-2xl text-white mb-2">Settlement Authorized!</h3>
+            <p class="text-sm text-[#bec6e0] mb-6">Transaction <span class="mono text-white">#TXN-984201824</span> has been confirmed. Escrow smart contract locked and supplier dispatch triggered.</p>
+            
+            <div class="bg-[#051424] rounded-xl p-4 mb-6 text-left space-y-1.5 mono text-xs">
+                <div class="flex justify-between"><span class="text-[#bec6e0]">Amount Settled:</span><span class="text-white font-bold">$66,880.00</span></div>
+                <div class="flex justify-between"><span class="text-[#bec6e0]">Milestone:</span><span class="text-emerald-400">WH-04 Dispatch Ready</span></div>
+                <div class="flex justify-between"><span class="text-[#bec6e0]">ERP Sync:</span><span class="text-emerald-400">SAP S/4HANA Updated</span></div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="window.location.href='supplychain_4_dashboard___supplychain_ai.html'" class="flex-1 bg-[#ff5c35] hover:bg-[#b52701] text-white font-bold py-3 rounded-lg text-sm geist transition-colors">
+                    Go to Dashboard
+                </button>
+                <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="px-4 py-3 rounded-lg border border-[#5b413a] text-xs mono text-[#bec6e0] hover:text-white transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectMethod(method) {
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('active'));
+            document.getElementById('method-' + method).classList.add('active');
+            
+            const details = document.getElementById('payment-form-details');
+            if (method === 'card') {
+                details.innerHTML = `
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Card Number</label>
+                        <input type="text" value="•••• •••• •••• 4281" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Expiry</label>
+                            <input type="text" value="08/29" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                        </div>
+                        <div>
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">CVC / CVV</label>
+                            <input type="password" value="•••" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                        </div>
+                    </div>
+                `;
+            } else if (method === 'escrow') {
+                details.innerHTML = `
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Smart Contract Escrow Vault</label>
+                        <input type="text" readonly value="0x71C...8492 (USDC/USDT Institutional Vault)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-amber-400 mono text-sm focus:outline-none" />
+                    </div>
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Release Condition Trigger</label>
+                        <input type="text" readonly value="GPS Geofence + Barcode Verification at WH-CHICAGO-04" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none" />
+                    </div>
+                `;
+            } else {
+                details.innerHTML = `
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Corporate Routing Number</label>
+                        <input type="text" value="021000021 (JPMorgan Chase Treasury)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Account Number</label>
+                            <input type="password" value="883920194829" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                        </div>
+                        <div>
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Tax EIN / VAT ID</label>
+                            <input type="text" value="US-84-9201847" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function executePayment() {
+            const btn = document.getElementById('pay-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span><span>Verifying Multi-Party Signatures...</span>`;
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">lock</span><span>Authorize & Release $66,880.00</span>`;
+                btn.disabled = false;
+                document.getElementById('success-modal').classList.remove('hidden');
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
