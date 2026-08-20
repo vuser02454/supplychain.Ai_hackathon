@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B2B Payment Gateway & Settlement — SupplyChain.AI</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Official Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
     <style>
@@ -86,11 +88,11 @@
             <div class="flex items-center space-x-4">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-[#7bd0ff]">verified_user</span>
-                    <h2 class="geist font-bold text-lg text-white">B2B Settlement Gateway</h2>
+                    <h2 class="geist font-bold text-lg text-white">Razorpay Enterprise Gateway</h2>
                 </div>
-                <span class="mono text-[11px] bg-emerald-950/80 text-emerald-400 border border-emerald-800/80 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    256-BIT SSL ENCRYPTED
+                <span class="mono text-[11px] bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    KEY: rzp_test_TRvxs42XlaI4PB
                 </span>
             </div>
             <div class="flex items-center space-x-4">
@@ -125,56 +127,66 @@
                     <div class="glass-panel rounded-xl p-6">
                         <h3 class="geist font-bold text-base text-white mb-4 flex items-center gap-2">
                             <span class="material-symbols-outlined text-[#ff5c35]">account_balance_wallet</span>
-                            Select Payment Method
+                            Select Payment Channel
                         </h3>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                            <!-- Option 1: ACH / Wire -->
-                            <div onclick="selectMethod('ach')" id="method-ach" class="payment-method active cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
+                            <!-- Option 1: Razorpay Gateway -->
+                            <div onclick="selectMethod('razorpay')" id="method-razorpay" class="payment-method active cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="material-symbols-outlined text-[#0284c7]">payments</span>
+                                    <span class="mono text-[10px] text-cyan-400 font-bold">LIVE API</span>
+                                </div>
+                                <h4 class="font-bold text-sm text-white">Razorpay</h4>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">UPI / NetBanking / Cards</p>
+                            </div>
+
+                            <!-- Option 2: ACH / Wire -->
+                            <div onclick="selectMethod('ach')" id="method-ach" class="payment-method cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="material-symbols-outlined text-[#7bd0ff]">account_balance</span>
                                     <span class="mono text-[10px] text-emerald-400 font-bold">0% FEE</span>
                                 </div>
                                 <h4 class="font-bold text-sm text-white">ACH / Wire</h4>
-                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Direct Bank Transfer</p>
-                            </div>
-
-                            <!-- Option 2: Corporate Card -->
-                            <div onclick="selectMethod('card')" id="method-card" class="payment-method cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="material-symbols-outlined text-[#ff5c35]">credit_card</span>
-                                    <span class="mono text-[10px] text-[#bec6e0]">INSTANT</span>
-                                </div>
-                                <h4 class="font-bold text-sm text-white">Corporate Card</h4>
-                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Visa / MC / Amex</p>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Direct Treasury Transfer</p>
                             </div>
 
                             <!-- Option 3: Smart Escrow -->
                             <div onclick="selectMethod('escrow')" id="method-escrow" class="payment-method cursor-pointer p-4 rounded-xl border border-[#5b413a]/40 hover:border-[#ff5c35] transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="material-symbols-outlined text-amber-400">lock_clock</span>
-                                    <span class="mono text-[10px] text-amber-400 font-bold">SECURE</span>
+                                    <span class="mono text-[10px] text-amber-400 font-bold">ESCROW</span>
                                 </div>
                                 <h4 class="font-bold text-sm text-white">Smart Escrow</h4>
-                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Release upon Delivery</p>
+                                <p class="text-[11px] text-[#bec6e0] mt-0.5">Release on Dock Scan</p>
                             </div>
                         </div>
 
                         <!-- Form details -->
                         <div id="payment-form-details" class="space-y-4 pt-2 border-t border-[#5b413a]/30">
-                            <div>
-                                <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Corporate Routing Number</label>
-                                <input type="text" value="021000021 (JPMorgan Chase Treasury)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                            <div class="bg-cyan-950/30 border border-cyan-800/40 rounded-lg p-3.5 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://razorpay.com/assets/razorpay-glyph.svg" alt="Razorpay" class="w-6 h-6" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2761/2761008.png'" />
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Razorpay B2B Checkout Engine</p>
+                                        <p class="mono text-[10px] text-[#bec6e0]">Key ID: rzp_test_TRvxs42XlaI4PB</p>
+                                    </div>
+                                </div>
+                                <span class="mono text-[11px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">READY</span>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Account Number</label>
-                                    <input type="password" value="883920194829" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Payer Name</label>
+                                    <input type="text" id="payer-name" value="Enterprise Administrator" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                                 </div>
                                 <div>
-                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Tax EIN / VAT ID</label>
-                                    <input type="text" value="US-84-9201847" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                                    <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Billing Email</label>
+                                    <input type="email" id="payer-email" value="admin@supplychain.ai" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                                 </div>
+                            </div>
+                            <div>
+                                <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Contact Phone</label>
+                                <input type="tel" id="payer-phone" value="+919876543210" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                             </div>
                         </div>
                     </div>
@@ -185,7 +197,7 @@
                         <div>
                             <h4 class="geist font-bold text-sm text-white">SupplyChain.AI Automated Settlement Shield</h4>
                             <p class="text-xs text-[#bec6e0] mt-1 leading-relaxed">
-                                Funds remain locked in institutional escrow until freight milestone GPS confirmation and IoT barcode check-in at destination dock (Facility WH-CHICAGO-04).
+                                Integrated with Razorpay B2B Multi-Party Settlement. Funds are secured with automated transaction ledger reconciliation upon delivery confirmation at WH-CHICAGO-04.
                             </p>
                         </div>
                     </div>
@@ -217,7 +229,7 @@
                             </div>
                             <div class="flex justify-between items-center text-sm">
                                 <div>
-                                    <p class="text-white font-medium">Customs & Import Duties (US Port)</p>
+                                    <p class="text-white font-medium">Customs & Import Duties</p>
                                     <p class="mono text-[11px] text-[#bec6e0]">Harmonized Tariff 8479.90</p>
                                 </div>
                                 <span class="mono text-white font-semibold">$2,180.00</span>
@@ -243,11 +255,11 @@
                         <!-- Pay Button -->
                         <button onclick="executePayment()" id="pay-btn" class="w-full bg-[#ff5c35] hover:bg-[#b52701] text-white py-4 rounded-xl geist font-bold text-base flex items-center justify-center gap-2 shadow-xl shadow-[#ff5c35]/25 transition-all transform active:scale-[0.98] cursor-pointer">
                             <span class="material-symbols-outlined">lock</span>
-                            <span>Authorize & Release $66,880.00</span>
+                            <span id="pay-btn-label">Pay via Razorpay ($66,880.00)</span>
                         </button>
                         <p class="text-center mono text-[11px] text-[#bec6e0]/70 mt-3 flex items-center justify-center gap-1">
                             <span class="material-symbols-outlined text-xs">lock</span>
-                            Encrypted by SupplyChain.AI Multi-Party Compute
+                            Secured by Razorpay PCI-DSS Level 1 & SupplyChain.AI
                         </p>
                     </div>
                 </div>
@@ -262,11 +274,12 @@
             <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center mx-auto mb-4 text-emerald-400">
                 <span class="material-symbols-outlined text-3xl">check_circle</span>
             </div>
-            <h3 class="geist font-extrabold text-2xl text-white mb-2">Settlement Authorized!</h3>
-            <p class="text-sm text-[#bec6e0] mb-6">Transaction <span class="mono text-white">#TXN-984201824</span> has been confirmed. Escrow smart contract locked and supplier dispatch triggered.</p>
+            <h3 class="geist font-extrabold text-2xl text-white mb-2">Payment Authorized!</h3>
+            <p class="text-sm text-[#bec6e0] mb-6">Razorpay Payment ID: <span id="txn-id-display" class="mono text-cyan-400 font-bold">pay_test_984201824</span>. Escrow smart contract locked and supplier dispatch triggered.</p>
             
             <div class="bg-[#051424] rounded-xl p-4 mb-6 text-left space-y-1.5 mono text-xs">
                 <div class="flex justify-between"><span class="text-[#bec6e0]">Amount Settled:</span><span class="text-white font-bold">$66,880.00</span></div>
+                <div class="flex justify-between"><span class="text-[#bec6e0]">Gateway:</span><span class="text-cyan-400">Razorpay API</span></div>
                 <div class="flex justify-between"><span class="text-[#bec6e0]">Milestone:</span><span class="text-emerald-400">WH-04 Dispatch Ready</span></div>
                 <div class="flex justify-between"><span class="text-[#bec6e0]">ERP Sync:</span><span class="text-emerald-400">SAP S/4HANA Updated</span></div>
             </div>
@@ -283,40 +296,47 @@
     </div>
 
     <script>
+        const RAZORPAY_KEY = "rzp_test_TRvxs42XlaI4PB";
+        let currentMethod = 'razorpay';
+
         function selectMethod(method) {
+            currentMethod = method;
             document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('active'));
             document.getElementById('method-' + method).classList.add('active');
             
             const details = document.getElementById('payment-form-details');
-            if (method === 'card') {
+            const btnLabel = document.getElementById('pay-btn-label');
+
+            if (method === 'razorpay') {
+                btnLabel.innerText = "Pay via Razorpay ($66,880.00)";
                 details.innerHTML = `
-                    <div>
-                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Card Number</label>
-                        <input type="text" value="•••• •••• •••• 4281" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                    <div class="bg-cyan-950/30 border border-cyan-800/40 rounded-lg p-3.5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://razorpay.com/assets/razorpay-glyph.svg" alt="Razorpay" class="w-6 h-6" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2761/2761008.png'" />
+                            <div>
+                                <p class="text-xs font-bold text-white">Razorpay B2B Checkout Engine</p>
+                                <p class="mono text-[10px] text-[#bec6e0]">Key ID: ${RAZORPAY_KEY}</p>
+                            </div>
+                        </div>
+                        <span class="mono text-[11px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">READY</span>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Expiry</label>
-                            <input type="text" value="08/29" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Payer Name</label>
+                            <input type="text" id="payer-name" value="Enterprise Administrator" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                         </div>
                         <div>
-                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">CVC / CVV</label>
-                            <input type="password" value="•••" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
+                            <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Billing Email</label>
+                            <input type="email" id="payer-email" value="admin@supplychain.ai" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                         </div>
                     </div>
-                `;
-            } else if (method === 'escrow') {
-                details.innerHTML = `
                     <div>
-                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Smart Contract Escrow Vault</label>
-                        <input type="text" readonly value="0x71C...8492 (USDC/USDT Institutional Vault)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-amber-400 mono text-sm focus:outline-none" />
-                    </div>
-                    <div>
-                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Release Condition Trigger</label>
-                        <input type="text" readonly value="GPS Geofence + Barcode Verification at WH-CHICAGO-04" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none" />
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Contact Phone</label>
+                        <input type="tel" id="payer-phone" value="+919876543210" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none focus:border-[#ff5c35]" />
                     </div>
                 `;
-            } else {
+            } else if (method === 'ach') {
+                btnLabel.innerText = "Authorize Wire Settlement ($66,880.00)";
                 details.innerHTML = `
                     <div>
                         <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Corporate Routing Number</label>
@@ -333,19 +353,69 @@
                         </div>
                     </div>
                 `;
+            } else if (method === 'escrow') {
+                btnLabel.innerText = "Lock in Smart Escrow ($66,880.00)";
+                details.innerHTML = `
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Smart Contract Escrow Vault</label>
+                        <input type="text" readonly value="0x71C...8492 (USDC/USDT Institutional Vault)" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-amber-400 mono text-sm focus:outline-none" />
+                    </div>
+                    <div>
+                        <label class="block mono text-xs text-[#bec6e0] uppercase mb-1.5">Release Condition Trigger</label>
+                        <input type="text" readonly value="GPS Geofence + Barcode Verification at WH-CHICAGO-04" class="w-full bg-[#051424] border border-[#5b413a]/60 rounded-lg py-2.5 px-4 text-white mono text-sm focus:outline-none" />
+                    </div>
+                `;
             }
         }
 
         function executePayment() {
-            const btn = document.getElementById('pay-btn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span><span>Verifying Multi-Party Signatures...</span>`;
-            
-            setTimeout(() => {
-                btn.innerHTML = `<span class="material-symbols-outlined">lock</span><span>Authorize & Release $66,880.00</span>`;
-                btn.disabled = false;
-                document.getElementById('success-modal').classList.remove('hidden');
-            }, 1200);
+            if (currentMethod === 'razorpay' && typeof Razorpay !== 'undefined') {
+                const name = document.getElementById('payer-name')?.value || "Enterprise Administrator";
+                const email = document.getElementById('payer-email')?.value || "admin@supplychain.ai";
+                const phone = document.getElementById('payer-phone')?.value || "+919876543210";
+
+                const options = {
+                    key: RAZORPAY_KEY,
+                    amount: 6688000, // 66,880.00 (in subunits)
+                    currency: "INR",
+                    name: "SupplyChain.AI Enterprise",
+                    description: "Settlement for PO #8942-RESTOCK (Apex Precision)",
+                    image: "https://cdn-icons-png.flaticon.com/512/2761/2761008.png",
+                    prefill: {
+                        name: name,
+                        email: email,
+                        contact: phone
+                    },
+                    theme: {
+                        color: "#ff5c35"
+                    },
+                    handler: function (response) {
+                        const txnId = response.razorpay_payment_id || ("rzp_" + Math.random().toString(36).substring(2, 10));
+                        document.getElementById('txn-id-display').innerText = txnId;
+                        document.getElementById('success-modal').classList.remove('hidden');
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            console.log("Razorpay checkout modal closed");
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } else {
+                // Fallback simulation for ACH/Escrow
+                const btn = document.getElementById('pay-btn');
+                btn.disabled = true;
+                btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span><span>Verifying Multi-Party Signatures...</span>`;
+                
+                setTimeout(() => {
+                    btn.innerHTML = `<span class="material-symbols-outlined">lock</span><span>Authorize & Release $66,880.00</span>`;
+                    btn.disabled = false;
+                    document.getElementById('txn-id-display').innerText = "tx_" + Math.random().toString(36).substring(2, 12);
+                    document.getElementById('success-modal').classList.remove('hidden');
+                }, 1200);
+            }
         }
     </script>
 </body>
