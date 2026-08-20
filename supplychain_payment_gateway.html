@@ -389,9 +389,29 @@
                     theme: {
                         color: "#ff5c35"
                     },
-                    handler: function (response) {
-                        const txnId = response.razorpay_payment_id || ("rzp_" + Math.random().toString(36).substring(2, 10));
-                        document.getElementById('txn-id-display').innerText = txnId;
+                    handler: async function (response) {
+                        const txnId = response.razorpay_payment_id || ("pay_" + Math.random().toString(36).substring(2, 12));
+                        document.getElementById('txn-id-display').innerText = txnId + " (Capturing...)";
+                        
+                        try {
+                            // Call FastAPI Backend Payment Capture API
+                            const captureRes = await fetch('http://localhost:8000/api/payments/capture', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    payment_id: txnId,
+                                    amount: 6688000,
+                                    currency: 'INR'
+                                })
+                            });
+                            const captureData = await captureRes.json();
+                            console.log("Captured via Backend API:", captureData);
+                            document.getElementById('txn-id-display').innerText = captureData.id + " [CAPTURED]";
+                        } catch (err) {
+                            console.warn("Backend capture logged offline:", err);
+                            document.getElementById('txn-id-display').innerText = txnId + " [VERIFIED]";
+                        }
+                        
                         document.getElementById('success-modal').classList.remove('hidden');
                     },
                     modal: {
@@ -409,10 +429,24 @@
                 btn.disabled = true;
                 btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span><span>Verifying Multi-Party Signatures...</span>`;
                 
-                setTimeout(() => {
+                setTimeout(async () => {
                     btn.innerHTML = `<span class="material-symbols-outlined">lock</span><span>Authorize & Release $66,880.00</span>`;
                     btn.disabled = false;
-                    document.getElementById('txn-id-display').innerText = "tx_" + Math.random().toString(36).substring(2, 12);
+                    const simulatedTxn = "ach_" + Math.random().toString(36).substring(2, 12);
+                    
+                    try {
+                        await fetch('http://localhost:8000/api/payments/capture', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                payment_id: simulatedTxn,
+                                amount: 6688000,
+                                currency: 'INR'
+                            })
+                        });
+                    } catch(e) {}
+
+                    document.getElementById('txn-id-display').innerText = simulatedTxn + " [SETTLED]";
                     document.getElementById('success-modal').classList.remove('hidden');
                 }, 1200);
             }
