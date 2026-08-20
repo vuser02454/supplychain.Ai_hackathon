@@ -1,7 +1,26 @@
-__pycache__/
-*.pyc
+# Python virtual environment & cache
+.venv/
 venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases & local state
+*.db
+*.sqlite
+*.sqlite3
+backend/supplychain.db
+
+# Secrets & environment
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
 node_modules/
 dist/
-.DS_Store
-
+build/

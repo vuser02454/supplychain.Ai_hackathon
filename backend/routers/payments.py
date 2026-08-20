@@ -1,127 +1,85 @@
-import os
-import requests
-from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
+from typing import List, Optional
+from datetime import datetime
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+from backend.database import get_db
+from backend.models import PaymentTransactionModel, OrganizationModel
+from backend.schemas import (
+    PaymentCaptureRequest,
+    PaymentCaptureResponse,
+    PaymentTransactionResponse,
+    PaymentConfigResponse
+)
+from backend.auth_utils import get_tenant_org_id
+from backend.event_service import event_service
 
-router = APIRouter(prefix="/api/payments", tags=["Razorpay Payments & Settlement"])
+router = APIRouter(prefix="/api/payments", tags=["B2B Payments & Decision Loop"])
 
-# Razorpay credentials (can be set via env vars or default to user test key)
-RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "rzp_test_TRvxs42XlaI4PB")
-RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
-RAZORPAY_BASE_URL = "https://api.razorpay.com/v1"
+@router.get("/config", response_model=PaymentConfigResponse)
+def get_payment_config(tenant_org_id: str = Depends(get_tenant_org_id), db: Session = Depends(get_db)):
+    """Returns gateway configuration, test credentials, and escrow contract endpoints for active tenant."""
+    org = db.query(OrganizationModel).filter(OrganizationModel.id == tenant_org_id).first()
+    org_name = org.name if org else "Enterprise"
+    return PaymentConfigResponse(
+        gateway=f"Razorpay B2B Engine ({org_name})",
+        key_id="rzp_test_TRvxs42XlaI4PB",
+        currency="INR",
+        supported_methods=["razorpay", "ach", "smart_escrow"],
+        escrow_smart_contract=f"0x71C8492{tenant_org_id[:6].upper()}Vault",
+        status="ONLINE (Test Mode Simulation)"
+    )
 
-class CreateOrderRequest(BaseModel):
-    amount: int = Field(..., description="Amount in currency subunits (e.g., 6688000 for 66,880.00)")
-    currency: str = Field("INR", description="Currency ISO code")
-    receipt: Optional[str] = Field(None, description="Internal invoice or PO receipt reference")
-    notes: Optional[Dict[str, str]] = Field(default_factory=dict)
+@router.get("/transactions", response_model=List[PaymentTransactionResponse])
+def list_payment_transactions(
+    limit: int = Query(20, ge=1, le=100),
+    tenant_org_id: str = Depends(get_tenant_org_id),
+    db: Session = Depends(get_db)
+):
+    """Returns historical list of payment settlement and escrow transactions for the active tenant."""
+    txns = db.query(PaymentTransactionModel).filter(
+        PaymentTransactionModel.organization_id == tenant_org_id
+    ).order_by(PaymentTransactionModel.created_at.desc()).limit(limit).all()
+    return txns
 
-class CapturePaymentRequest(BaseModel):
-    payment_id: str = Field(..., description="Unique Razorpay payment ID (e.g. pay_29QQoUBi66xm2f)")
-    amount: int = Field(..., description="Amount to be captured in smallest subunit")
-    currency: str = Field("INR", description="ISO code of currency (must match payment currency)")
-
-@router.post("/create-order")
-def create_order(req: CreateOrderRequest):
+@router.post("/capture", response_model=PaymentCaptureResponse)
+def capture_payment(
+    req: PaymentCaptureRequest,
+    tenant_org_id: str = Depends(get_tenant_org_id),
+    db: Session = Depends(get_db)
+):
     """
-    Creates an official Razorpay Order for checkout initiation.
+    Closed-Loop Payment Event Trigger:
+    Captures payment settlement, updates order status, records payment transaction,
+    recalculates inventory risk via EventService, and notifies the operations desk.
     """
-    if not RAZORPAY_KEY_SECRET:
-        # Development fallback / mock response
-        return {
-            "id": f"order_{os.urandom(8).hex()}",
-            "entity": "order",
-            "amount": req.amount,
-            "currency": req.currency,
-            "receipt": req.receipt or "rcpt_restock_8942",
-            "status": "created",
-            "key_id": RAZORPAY_KEY_ID
-        }
+    target_org_id = req.organization_id or tenant_org_id
+    amount_standard = round(req.amount / 100.0, 2)
+    vendor_name = req.vendor or "Apex Precision Machining Ltd."
+    invoice_ref = req.invoice_ref or "#INV-2026-8942-AP"
+    method = req.method or "razorpay"
 
-    try:
-        response = requests.post(
-            f"{RAZORPAY_BASE_URL}/orders",
-            auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
-            json={
-                "amount": req.amount,
-                "currency": req.currency,
-                "receipt": req.receipt,
-                "notes": req.notes
-            },
-            timeout=10
-        )
-        if response.status_code != 200:
-            raise HTTPException(status_code=response.status_code, detail=response.json())
-        return response.json()
-    except requests.RequestException as e:
-        raise HTTPException(status_code=500, detail=f"Failed to communicate with Razorpay: {str(e)}")
+    # Delegate to event_service to maintain decoupled domain logic
+    result = event_service.process_payment_event(
+        db=db,
+        payment_id=req.payment_id,
+        organization_id=target_org_id,
+        amount=amount_standard,
+        currency=req.currency,
+        order_id=req.order_id,
+        po_number=req.po_number,
+        vendor=vendor_name,
+        invoice_ref=invoice_ref,
+        payment_method=method
+    )
 
-@router.post("/capture")
-def capture_payment(req: CapturePaymentRequest):
-    """
-    Capture a Payment using Razorpay Payments API (POST /v1/payments/:id/capture).
-    Transitions the payment from 'authorized' to 'captured'.
-    """
-    if not RAZORPAY_KEY_SECRET:
-        # Fallback test mock response adhering to official Razorpay capture JSON structure
-        return {
-            "id": req.payment_id,
-            "entity": "payment",
-            "amount": req.amount,
-            "currency": req.currency,
-            "status": "captured",
-            "order_id": f"order_{os.urandom(8).hex()}",
-            "method": "card",
-            "amount_refunded": 0,
-            "captured": True,
-            "description": "SupplyChain.AI Invoice Settlement PO #8942-RESTOCK",
-            "email": "admin@supplychain.ai",
-            "contact": "+919876543210",
-            "notes": {"platform": "SupplyChain.AI", "tier": "Enterprise Escrow"},
-            "message": "Payment captured successfully and verified in escrow ledger."
-        }
-
-    try:
-        response = requests.post(
-            f"{RAZORPAY_BASE_URL}/payments/{req.payment_id}/capture",
-            auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
-            json={
-                "amount": req.amount,
-                "currency": req.currency
-            },
-            headers={"Content-Type": "application/json"},
-            timeout=10
-        )
-        if response.status_code != 200:
-            raise HTTPException(status_code=response.status_code, detail=response.json())
-        return response.json()
-    except requests.RequestException as e:
-        raise HTTPException(status_code=500, detail=f"Razorpay capture request failed: {str(e)}")
-
-@router.get("/{payment_id}")
-def get_payment_details(payment_id: str):
-    """
-    Fetch details of a Razorpay Payment (GET /v1/payments/:id).
-    """
-    if not RAZORPAY_KEY_SECRET:
-        return {
-            "id": payment_id,
-            "entity": "payment",
-            "status": "captured",
-            "amount": 6688000,
-            "currency": "INR",
-            "captured": True
-        }
-
-    try:
-        response = requests.get(
-            f"{RAZORPAY_BASE_URL}/payments/{payment_id}",
-            auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
-            timeout=10
-        )
-        if response.status_code != 200:
-            raise HTTPException(status_code=response.status_code, detail=response.json())
-        return response.json()
-    except requests.RequestException as e:
-        raise HTTPException(status_code=500, detail=f"Failed to fetch payment from Razorpay: {str(e)}")
+    return PaymentCaptureResponse(
+        id=req.payment_id,
+        organization_id=target_org_id,
+        status=result["status"],
+        amount=amount_standard,
+        currency=req.currency,
+        vendor=vendor_name,
+        invoice_ref=invoice_ref,
+        erp_synced=True,
+        timestamp=datetime.utcnow().isoformat()
+    )

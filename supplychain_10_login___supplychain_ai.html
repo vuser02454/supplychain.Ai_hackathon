@@ -6,7 +6,7 @@
 <title>Login - SupplyChain.AI</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800;900&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -103,7 +103,7 @@
                               "20px",
                               {
                                       "lineHeight": "1.4",
-                                      "fontWeight": "600"
+                                      "fontWeight": "700"
                               }
                       ],
                       "body-lg": [
@@ -117,14 +117,14 @@
                               "32px",
                               {
                                       "lineHeight": "1.2",
-                                      "fontWeight": "700"
+                                      "fontWeight": "800"
                               }
                       ],
                       "headline-lg-mobile": [
                               "24px",
                               {
                                       "lineHeight": "1.2",
-                                      "fontWeight": "700"
+                                      "fontWeight": "800"
                               }
                       ],
                       "body-sm": [
@@ -147,7 +147,7 @@
                               {
                                       "lineHeight": "1.1",
                                       "letterSpacing": "-0.04em",
-                                      "fontWeight": "800"
+                                      "fontWeight": "900"
                               }
                       ]
               }
@@ -162,16 +162,16 @@
 <!-- Left Side: Login Form -->
 <div class="flex-1 flex flex-col justify-center px-margin-mobile lg:px-margin-desktop py-12 lg:py-24 max-w-2xl mx-auto w-full">
 <div class="mb-12">
-<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container flex items-center gap-2 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold uppercase tracking-tight text-primary dark:text-primary-container flex items-center gap-2 mb-8">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
                     SupplyChain.AI
                 </h1>
-<h2 class="font-display-lg text-display-lg mb-4 text-on-surface">System Access</h2>
+<h2 class="font-display-lg text-display-lg uppercase tracking-tighter mb-4 text-on-surface">System Access</h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Secure enterprise intelligence gateway. Please authenticate to view global logistics telemetry.</p>
 </div>
 <div class="bg-surface-container rounded-xl p-8 border border-outline-variant/30 shadow-[0px_8px_24px_rgba(0,0,0,0.5)]">
 <div class="flex items-center justify-between mb-8 pb-4 border-b border-outline-variant/50">
-<h3 class="font-headline-md text-headline-md">Business Owner Login</h3>
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight">Business Owner Login</h3>
 <span class="font-label-mono text-label-mono text-tertiary px-3 py-1 bg-tertiary-container/10 rounded-full border border-tertiary/20 flex items-center gap-1">
 <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
                         SECURE
@@ -199,7 +199,7 @@
 </label>
 <a class="font-body-sm text-body-sm text-primary hover:text-primary-container transition-colors" href="#">Forgot password?</a>
 </div>
-<button class="w-full bg-primary-container hover:bg-inverse-primary text-white font-headline-md text-headline-md py-4 rounded-lg transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 shadow-lg mt-8" type="button">
+<button class="w-full bg-primary-container hover:bg-inverse-primary text-white font-headline-md text-headline-md uppercase tracking-tight py-4 rounded-lg transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 shadow-lg mt-8 cursor-pointer" type="submit">
                         Authenticate
                         <span class="material-symbols-outlined">arrow_forward</span>
 </button>
@@ -213,10 +213,10 @@
 </div>
 <!-- Right Side: Hero Visual -->
 <div class="hidden lg:flex flex-1 relative bg-surface-container-lowest overflow-hidden border-l border-outline-variant/30">
-<!-- Contextual Image based on user prompt reference -->
-<img class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A highly detailed, cinematic wide shot of a modern, massive automated logistics warehouse at dusk. The scene is illuminated by striking, high-contrast cool blue and deep navy tones, representing a calm, controlled enterprise environment. Glowing orange accents highlight automated guided vehicles and sleek data terminals, reinforcing the predictive AI brand identity. The style is authoritative, clinical, and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXuAnn2kzXxfLkmyaZk3neTRPE00dSoLpMeC8ki61JBjd_tQorlNnRQRhkkL3T2oPIL3St3tUS1slsvrbkOE_KUnaDzhKyzA0cup_8RGLM-dFCZ9_HZuZ2HpfDmAFqqFkqdN4s8FHC9fYghFjDGZ-UQhNT8ra_e3NQkoaGOL1jZsbK6PVBUMkXRNmNuITSbeHdxtnjhed2actwH2tG96-bkYAl1yBo4om0GkuBdZrXldKXKEpYc01CfhVqWpOoL4r1pw"/>
+<!-- Contextual Global Logistics & Telemetry Image -->
+<img class="absolute inset-0 w-full h-full object-cover opacity-90" src="global_supply_map.jpg" alt="Global Supply Chain Real-time Telemetry Map"/>
 <!-- Atmospheric Gradient Overlay -->
-<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent"></div>
 <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
 <!-- AI Panel Overlay -->
 <div class="absolute bottom-12 right-12 bg-surface/80 backdrop-blur-md border border-tertiary/30 p-6 rounded-xl shadow-[0px_8px_32px_rgba(0,0,0,0.8)] max-w-sm">
@@ -224,7 +224,7 @@
 <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">psychology</span>
 <span class="font-label-mono text-label-mono text-tertiary uppercase tracking-wider">System Status</span>
 </div>
-<h4 class="font-headline-md text-headline-md mb-2">Global Routing Optimal</h4>
+<h4 class="font-headline-md text-headline-md uppercase tracking-tight mb-2">Global Routing Optimal</h4>
 <p class="font-body-sm text-body-sm text-on-surface-variant">All predictive nodes are online. Supply chain elasticity is currently operating at 99.4% efficiency across all monitored regions.</p>
 <div class="mt-4 pt-4 border-t border-outline-variant/50 flex justify-between items-center">
 <span class="font-label-mono text-label-mono text-on-surface-variant">NODE HEALTH</span>
@@ -238,5 +238,5 @@
 </div>
 </div>
 </div>
-</div>
+<script src="supplychain.js"></script>
 </body></html>

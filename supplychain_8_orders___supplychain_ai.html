@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Orders - SupplyChain.AI</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Orders & Logistics - SupplyChain.AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
+                    colors: {
                         "error-container": "#93000a",
                         "surface-container-high": "#1c2b3c",
                         "surface-bright": "#2c3a4c",
@@ -62,361 +61,157 @@
                         "on-surface-variant": "#e3beb6",
                         "on-tertiary-fixed": "#001e2c"
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "margin-desktop": "40px",
-                        "container-max": "1440px",
-                        "base": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-md": ["Geist"],
-                        "body-lg": ["Inter"],
-                        "headline-lg": ["Geist"],
-                        "headline-lg-mobile": ["Geist"],
-                        "body-sm": ["Inter"],
-                        "label-mono": ["JetBrains Mono"],
-                        "display-lg": ["Geist"]
-                    },
-                    "fontSize": {
-                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
-                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                        "label-mono": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    fontFamily: {
+                        "headline-md": ["Geist", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
                     }
                 }
             }
         }
     </script>
-<style>
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Geist', sans-serif; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        
-        /* Custom Scrollbar for dark theme */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #051424; }
-        ::-webkit-scrollbar-thumb { background: #273647; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3f465c; }
-    </style>
 </head>
-<body class="bg-background text-on-background min-h-screen flex">
-<!-- SideNavBar (Shared Component) -->
-<nav class="hidden md:flex flex-col h-full py-6 border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-lowest shadow-sm docked full-height left-0 w-64 fixed z-20">
-<div class="px-6 mb-8 flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">
-<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
-</div>
-<div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container">SupplyChain.AI</h1>
-<p class="font-label-mono text-label-mono text-on-surface-variant opacity-70 uppercase tracking-wider text-[10px]">Enterprise Intelligence</p>
-</div>
-</div>
-<div class="px-6 mb-6">
-<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-body-sm py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-inverse-primary transition-colors hover:shadow-[0_4px_12px_rgba(255,92,53,0.3)]">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
-                New Order
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+    <!-- SideNavBar -->
+    <nav class="hidden md:flex flex-col h-screen py-6 border-r border-outline-variant/40 bg-surface-container-low w-64 fixed left-0 top-0 shadow-xl z-20">
+        <a href="dashboard.html" class="px-6 mb-8 flex items-center space-x-3 text-decoration-none">
+            <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_12px_rgba(255,92,53,0.4)]">
+                <span class="material-symbols-outlined text-on-primary-container text-sm font-bold">domain</span>
+            </div>
+            <div>
+                <h1 class="font-headline-md text-lg font-extrabold text-primary tracking-wide">SupplyChain.AI</h1>
+                <p class="font-label-mono text-[10px] text-secondary opacity-70 uppercase tracking-wider">Enterprise Intelligence</p>
+            </div>
+        </a>
+
+        <div class="px-4 mb-6">
+            <button class="w-full bg-primary-container text-on-primary-container py-2.5 px-4 rounded-lg font-bold text-sm flex items-center justify-center space-x-2 hover:bg-inverse-primary transition-all hover:shadow-[0_0_15px_rgba(255,92,53,0.3)] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>New Order</span>
             </button>
-</div>
-<div class="flex-1 overflow-y-auto overflow-x-hidden">
-<ul class="space-y-2 px-4">
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90 transition-transform font-body-sm" href="#">
-<span class="material-symbols-outlined">dashboard</span>
-                        Dashboard
-                    </a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary bg-surface-container-high/30 font-headline-md" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
-                        Orders
-                    </a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90 transition-transform font-body-sm" href="#">
-<span class="material-symbols-outlined">inventory_2</span>
-                        Inventory
-                    </a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90 transition-transform font-body-sm" href="#">
-<span class="material-symbols-outlined">factory</span>
-                        Suppliers
-                    </a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90 transition-transform font-body-sm group relative overflow-hidden" href="#">
-<div class="absolute inset-0 bg-tertiary-container/10 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500"></div>
-<span class="material-symbols-outlined text-tertiary group-hover:text-tertiary-fixed-dim transition-colors">psychology</span>
-<span class="relative z-10 text-tertiary group-hover:text-tertiary-fixed-dim">AI Insights</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors scale-95 active:scale-90 transition-transform font-body-sm" href="#">
-<span class="material-symbols-outlined">settings</span>
-                        Settings
-                    </a>
-</li>
-</ul>
-</div>
-<div class="mt-auto px-4 pt-4 border-t border-outline-variant/30">
-<ul class="space-y-1">
-<li>
-<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-sm text-sm" href="#">
-<span class="material-symbols-outlined text-sm">help</span>
-                        Support
-                    </a>
-</li>
-<li>
-<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-sm text-sm" href="#">
-<span class="material-symbols-outlined text-sm">account_circle</span>
-                        Account
-                    </a>
-</li>
-</ul>
-</div>
-</nav>
-<!-- Main Content Area -->
-<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
-<!-- TopAppBar (Shared Component) -->
-<header class="flex justify-between items-center px-margin-desktop h-20 w-full bg-surface dark:bg-background border-b border-outline-variant flat no shadows docked full-width top-0 z-10 sticky">
-<div class="flex items-center gap-6">
-<!-- Mobile Menu Button (hidden on desktop) -->
-<button class="md:hidden text-on-surface hover:text-primary-container transition-colors">
-<span class="material-symbols-outlined">menu</span>
-</button>
-<div class="relative hidden lg:block w-64">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
-<input class="w-full bg-surface-container-high border border-outline-variant text-on-surface text-sm rounded-lg pl-9 pr-4 py-2 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search orders..." type="text"/>
-</div>
-</div>
-<div class="hidden md:flex items-center gap-6">
-<nav class="flex gap-4">
-<a class="text-on-surface-variant text-body-sm hover:text-primary-container transition-all font-body-lg" href="#">Global View</a>
-<a class="text-on-surface-variant text-body-sm hover:text-primary-container transition-all font-body-lg" href="#">Analytics</a>
-<a class="text-on-surface-variant text-body-sm hover:text-primary-container transition-all font-body-lg" href="#">Reports</a>
-</nav>
-</div>
-<div class="flex items-center gap-4">
-<button class="hidden sm:flex text-body-sm items-center gap-2 border border-outline-variant text-on-surface px-4 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors">
-                    Restock Approval
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-3 space-y-1.5 font-['Inter',sans-serif]">
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-headline-md text-sm">Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-colors" href="orders.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                <span class="font-headline-md text-sm">Orders & Logistics</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="font-headline-md text-sm">Inventory</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="suppliers.html">
+                <span class="material-symbols-outlined">factory</span>
+                <span class="font-headline-md text-sm">Suppliers</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="ai-insights.html">
+                <span class="material-symbols-outlined text-tertiary">psychology</span>
+                <span class="font-headline-md text-sm text-tertiary">AI Demand Insights</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="restock-approval.html">
+                <span class="material-symbols-outlined">fact_check</span>
+                <span class="font-headline-md text-sm">Restock Approvals</span>
+            </a>
+        </div>
+
+        <div class="mt-auto px-4 pt-4 border-t border-outline-variant/30 space-y-1 text-sm font-['Inter',sans-serif]">
+            <a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="index.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+        <!-- TopAppBar -->
+        <header class="flex justify-between items-center px-4 md:px-8 h-20 w-full bg-surface/90 backdrop-blur-md z-10 sticky top-0 border-b border-outline-variant/40">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-on-surface hover:text-primary p-2 rounded-lg">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
-<button class="hidden sm:flex text-body-sm items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-lg hover:bg-secondary-fixed transition-colors">
-<span class="material-symbols-outlined text-sm">notifications</span>
-                    Notifications
+                <div class="relative hidden sm:block w-72">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                    <input class="w-full bg-surface-container-high border border-outline-variant/50 text-on-surface text-xs rounded-lg pl-9 pr-4 py-2 focus:outline-none focus:border-primary-container transition-all" placeholder="Search orders, SKU, supplier..." type="text"/>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="document.getElementById('modal-new-order').classList.replace('hidden','flex')" class="bg-primary-container text-on-primary-container px-3.5 py-1.5 rounded-lg font-bold text-xs hover:bg-inverse-primary transition-all flex items-center gap-1.5 shadow-md">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    <span>New Order</span>
                 </button>
-<div class="flex items-center gap-2 border-l border-outline-variant pl-4 ml-2">
-<button class="text-on-surface-variant hover:text-primary-container transition-colors focus:ring-2 focus:ring-primary-container rounded-full p-1">
-<span class="material-symbols-outlined">settings</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary-container transition-colors focus:ring-2 focus:ring-primary-container rounded-full p-1">
-<span class="material-symbols-outlined">apps</span>
-</button>
-<div class="w-8 h-8 rounded-full bg-surface-container-high ml-2 border border-outline-variant overflow-hidden cursor-pointer">
-<img alt="Business Owner Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1n8W2SnD7UTj6-Uy2ehIBq49BdY48Y2czerCj-08waha-sxFeiB-VE8LRBs9Df0oJXvz5pWoJTiaWbCF2EBY5cwgYfgnUMEhFCKvPL4JV4D-YWduL090dXvReHYYI8GDkwgnw33-J5hzoIj4GhSB1_Wj7A42rGTOcRkk1nYyz0FER7t5Mx8uFi0ZTuz_bguWubUrqZTLL3gdT9Q9tC4jBfZpPg5VKYPNDSNr3XLEHHjcZzYjVYYf4"/>
-</div>
-</div>
-</div>
-</header>
-<!-- Canvas Content -->
-<div class="p-margin-mobile md:p-margin-desktop flex-1 overflow-x-hidden">
-<!-- Page Header -->
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
-<div>
-<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-2">Order Management</h2>
-<p class="font-body-sm text-body-sm text-secondary">Monitor and process Razorpay transactions in real-time.</p>
-</div>
-<div class="flex gap-3">
-<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-lg text-body-sm text-on-surface hover:border-tertiary hover:text-tertiary transition-colors">
-<span class="material-symbols-outlined text-[18px]">download</span>
-                        Export CSV
+                <button class="text-on-surface hover:text-primary p-2 rounded-lg transition-colors relative" title="Notifications">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant/60 ml-2 shadow-inner">
+                    <img alt="Alexander Vance" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"/>
+                </div>
+            </div>
+        </header>
+
+        <!-- Orders Canvas -->
+        <div class="p-4 md:p-8 flex-1 overflow-x-hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-2 border-b border-outline-variant/30">
+                <div>
+                    <h1 class="font-headline-lg text-2xl md:text-3xl font-extrabold text-white">Orders & Freight Logistics</h1>
+                    <p class="font-body-sm text-sm text-secondary mt-1">Real-time GPS milestone tracking, carrier manifests, and autonomous exception management.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.showToast('Freight Manifest Exported', 'Downloaded active orders CSV manifest.', 'success')" class="flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-high border border-outline-variant/40 rounded-lg text-xs font-mono text-white hover:border-tertiary transition-colors">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        <span>Export CSV</span>
                     </button>
-</div>
-</div>
-<!-- Bento Grid Layout -->
-<div class="grid grid-cols-12 gap-gutter">
-<!-- Main Table Section (Spans 9 cols on xl, 12 otherwise) -->
-<div class="col-span-12 xl:col-span-9 flex flex-col gap-gutter">
-<!-- Filters & Search Bar -->
-<div class="bg-surface p-4 rounded-xl border border-surface-container-high shadow-[0_4px_24px_rgba(0,0,0,0.2)] flex flex-wrap gap-4 items-center justify-between">
-<div class="flex gap-2 w-full md:w-auto">
-<div class="relative flex-1 md:w-64">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
-<input class="w-full bg-surface-container-lowest border border-surface-container-high text-on-surface text-sm rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search Order ID, Product..." type="text"/>
-</div>
-</div>
-<div class="flex gap-2 overflow-x-auto pb-1 w-full md:w-auto hide-scrollbar">
-<button class="px-3 py-1.5 rounded-full bg-primary-container/20 text-primary-container border border-primary-container/30 font-label-mono text-label-mono whitespace-nowrap">ALL (244)</button>
-<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-secondary hover:text-on-surface border border-transparent font-label-mono text-label-mono whitespace-nowrap transition-colors">CAPTURED (210)</button>
-<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-secondary hover:text-on-surface border border-transparent font-label-mono text-label-mono whitespace-nowrap transition-colors">PENDING (30)</button>
-<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-secondary hover:text-on-surface border border-transparent font-label-mono text-label-mono whitespace-nowrap transition-colors">FAILED (4)</button>
-</div>
-</div>
-<!-- Data Table -->
-<div class="bg-surface rounded-xl border border-surface-container-high shadow-[0_8px_32px_rgba(0,0,0,0.3)] overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low border-b border-surface-container-high">
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Order ID</th>
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Product</th>
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Qty</th>
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider text-right">Amount</th>
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Status</th>
-<th class="p-4 font-label-mono text-label-mono text-secondary uppercase tracking-wider">Timestamp</th>
-<th class="p-4"></th>
-</tr>
-</thead>
-<tbody class="font-body-sm text-body-sm">
-<!-- Row 1 -->
-<tr class="border-b border-surface-container-high/50 hover:bg-surface-container-low/50 transition-colors group">
-<td class="p-4 font-label-mono text-on-surface group-hover:text-tertiary transition-colors">RZP_ORD_98A2</td>
-<td class="p-4 text-on-surface font-medium">Industrial Servo Motor X-200</td>
-<td class="p-4 text-secondary text-center">12</td>
-<td class="p-4 text-on-surface text-right font-label-mono">$14,400.00</td>
-<td class="p-4">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary text-[11px] font-label-mono border border-tertiary-container/30">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> CAPTURED
-                                            </span>
-</td>
-<td class="p-4 text-secondary">Oct 24, 14:32 UTC</td>
-<td class="p-4 text-right">
-<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="border-b border-surface-container-high/50 bg-surface-container-lowest/30 hover:bg-surface-container-low/50 transition-colors group">
-<td class="p-4 font-label-mono text-on-surface group-hover:text-tertiary transition-colors">RZP_ORD_98A3</td>
-<td class="p-4 text-on-surface font-medium">Hydraulic Pump Assembly</td>
-<td class="p-4 text-secondary text-center">4</td>
-<td class="p-4 text-on-surface text-right font-label-mono">$3,250.50</td>
-<td class="p-4">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-[11px] font-label-mono border border-primary-container/30">
-<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span> PENDING
-                                            </span>
-</td>
-<td class="p-4 text-secondary">Oct 24, 15:10 UTC</td>
-<td class="p-4 text-right">
-<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="border-b border-surface-container-high/50 hover:bg-surface-container-low/50 transition-colors group">
-<td class="p-4 font-label-mono text-on-surface group-hover:text-tertiary transition-colors">RZP_ORD_98A4</td>
-<td class="p-4 text-on-surface font-medium">Copper Wire Rolls (100m)</td>
-<td class="p-4 text-secondary text-center">50</td>
-<td class="p-4 text-on-surface text-right font-label-mono">$8,900.00</td>
-<td class="p-4">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary text-[11px] font-label-mono border border-tertiary-container/30">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> CAPTURED
-                                            </span>
-</td>
-<td class="p-4 text-secondary">Oct 24, 16:05 UTC</td>
-<td class="p-4 text-right">
-<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 4 -->
-<tr class="border-b border-surface-container-high/50 bg-surface-container-lowest/30 hover:bg-surface-container-low/50 transition-colors group">
-<td class="p-4 font-label-mono text-on-surface group-hover:text-tertiary transition-colors">RZP_ORD_98A5</td>
-<td class="p-4 text-on-surface font-medium">Lithium-ion Battery Pack</td>
-<td class="p-4 text-secondary text-center">15</td>
-<td class="p-4 text-on-surface text-right font-label-mono">$12,000.00</td>
-<td class="p-4">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/20 text-error text-[11px] font-label-mono border border-error-container/30">
-<span class="w-1.5 h-1.5 rounded-full bg-error"></span> FAILED
-                                            </span>
-</td>
-<td class="p-4 text-secondary">Oct 24, 16:45 UTC</td>
-<td class="p-4 text-right">
-<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 5 -->
-<tr class="border-b border-surface-container-high/50 hover:bg-surface-container-low/50 transition-colors group">
-<td class="p-4 font-label-mono text-on-surface group-hover:text-tertiary transition-colors">RZP_ORD_98A6</td>
-<td class="p-4 text-on-surface font-medium">Steel Bearings Set</td>
-<td class="p-4 text-secondary text-center">200</td>
-<td class="p-4 text-on-surface text-right font-label-mono">$1,800.00</td>
-<td class="p-4">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary text-[11px] font-label-mono border border-tertiary-container/30">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> CAPTURED
-                                            </span>
-</td>
-<td class="p-4 text-secondary">Oct 24, 17:20 UTC</td>
-<td class="p-4 text-right">
-<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Pagination -->
-<div class="p-4 border-t border-surface-container-high bg-surface-container-lowest/50 flex justify-between items-center text-body-sm text-secondary">
-<span>Showing 1-5 of 244 orders</span>
-<div class="flex gap-2">
-<button class="p-1 rounded hover:bg-surface-container-high disabled:opacity-50" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
-<button class="p-1 rounded hover:bg-surface-container-high text-on-surface"><span class="material-symbols-outlined">chevron_right</span></button>
-</div>
-</div>
-</div>
-</div>
-<!-- Right Side Panel (AI Insights & Stats) - Spans 3 cols on xl, full width below -->
-<div class="col-span-12 xl:col-span-3 flex flex-col gap-gutter">
-<!-- Quick Stats Glassmorphism Card -->
-<div class="bg-surface/60 backdrop-blur-md rounded-xl p-6 border border-surface-container-high shadow-[0_8px_32px_rgba(0,0,0,0.4)] relative overflow-hidden">
-<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
-<h3 class="font-headline-md text-headline-md text-on-surface mb-6 relative z-10">Today's Volume</h3>
-<div class="space-y-6 relative z-10">
-<div>
-<p class="font-label-mono text-secondary mb-1">TOTAL CAPTURED</p>
-<div class="flex items-end gap-3">
-<p class="font-display-lg text-[32px] font-bold text-on-background">$42.8k</p>
-<span class="flex items-center text-tertiary text-sm mb-1"><span class="material-symbols-outlined text-sm">trending_up</span> +12%</span>
-</div>
-</div>
-<div class="h-px w-full bg-gradient-to-r from-surface-container-high via-outline-variant/30 to-transparent"></div>
-<div class="grid grid-cols-2 gap-4">
-<div>
-<p class="font-label-mono text-secondary text-[10px] mb-1">PENDING FUNDS</p>
-<p class="font-headline-md text-on-surface">$8.4k</p>
-</div>
-<div>
-<p class="font-label-mono text-secondary text-[10px] mb-1">FAILED RATE</p>
-<p class="font-headline-md text-error">1.2%</p>
-</div>
-</div>
-</div>
-</div>
-<!-- AI Recommendation Panel -->
-<div class="bg-surface rounded-xl p-6 border border-tertiary/30 shadow-[0_0_15px_rgba(123,208,255,0.1)] relative">
-<div class="flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-tertiary animate-pulse">psychology</span>
-<h3 class="font-headline-md text-headline-md text-tertiary">AI Insight</h3>
-<span class="ml-auto text-[10px] font-label-mono bg-tertiary/20 text-tertiary px-2 py-0.5 rounded-full border border-tertiary/30">94% CONFIDENCE</span>
-</div>
-<p class="text-body-sm text-on-surface-variant leading-relaxed mb-4">
-                            Unusual spike in <strong>PENDING</strong> status for high-value hydraulic orders detected originating from SE Asia region.
-                        </p>
-<div class="bg-surface-container-lowest rounded-lg p-3 border border-surface-container-high mb-4">
-<p class="font-label-mono text-[11px] text-secondary mb-2">SUGGESTED ACTION</p>
-<p class="text-sm text-on-surface">Trigger manual review protocol for RZP_ORD_98A3 before automatic cancellation at 48h mark.</p>
-</div>
-<button class="w-full py-2 bg-tertiary/10 text-tertiary hover:bg-tertiary/20 border border-tertiary/30 rounded-lg text-sm font-medium transition-colors">
-                            Initiate Review
-                        </button>
-</div>
-</div>
-</div> <!-- End Grid -->
-</div>
-</main>
-</body></html>
+                </div>
+            </div>
+
+            <!-- Bento Grid: 8 Cols Table + 4 Cols Milestone Inspector -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Orders Table Area -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-surface rounded-2xl border border-outline-variant/40 p-5 shadow-xl">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button class="px-3 py-1 rounded-full bg-primary-container/20 text-primary border border-primary/30 font-mono text-xs font-bold">ALL SHIPMENTS (5)</button>
+                            <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">IN TRANSIT (4)</button>
+                            <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">CUSTOMS HOLD (1)</button>
+                            <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">DELIVERED (1)</button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs font-['Inter',sans-serif]">
+                                <thead>
+                                    <tr class="border-b border-outline-variant/30 text-secondary font-mono uppercase tracking-wider">
+                                        <th class="py-3 px-4">Order ID</th>
+                                        <th class="py-3 px-4">Item & SKU</th>
+                                        <th class="py-3 px-4">Transit Route</th>
+                                        <th class="py-3 px-4">Status</th>
+                                        <th class="py-3 px-4">ETA</th>
+                                        <th class="py-3 px-4">Value</th>
+                                        <th class="py-3 px-4 text-right">Inspect</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-outline-variant/20">
+                                    <!-- Populated dynamically by supplychain.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Milestone Inspector -->
+                <div class="lg:col-span-4">
+                    <!-- Populated dynamically by supplychain.js with selectOrder() -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="supplychain.js"></script>
+</body>
+</html>

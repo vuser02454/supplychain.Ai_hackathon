@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SupplyChain.AI - Inventory</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Inventory Intelligence - SupplyChain.AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
+                    colors: {
                         "error-container": "#93000a",
                         "surface-container-high": "#1c2b3c",
                         "surface-bright": "#2c3a4c",
@@ -62,292 +61,173 @@
                         "on-surface-variant": "#e3beb6",
                         "on-tertiary-fixed": "#001e2c"
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "margin-desktop": "40px",
-                        "container-max": "1440px",
-                        "base": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-md": ["Geist"],
-                        "body-lg": ["Inter"],
-                        "headline-lg": ["Geist"],
-                        "headline-lg-mobile": ["Geist"],
-                        "body-sm": ["Inter"],
-                        "label-mono": ["JetBrains Mono"],
-                        "display-lg": ["Geist"]
-                    },
-                    "fontSize": {
-                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
-                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                        "label-mono": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    fontFamily: {
+                        "headline-md": ["Geist", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
                     }
                 }
             }
         }
     </script>
-<style>
-        body { font-family: 'Inter', sans-serif; }
-        .ambient-shadow { box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.5); }
-    </style>
 </head>
-<body class="bg-background text-on-background min-h-screen flex">
-<!-- SideNavBar -->
-<aside class="hidden md:flex flex-col h-full py-6 border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-lowest fixed left-0 w-64 shadow-sm z-50">
-<div class="px-6 mb-8 flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-on-primary-container">webhook</span>
-</div>
-<div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container">SupplyChain.AI</h1>
-<p class="font-label-mono text-label-mono text-secondary dark:text-secondary-fixed-dim mt-1 uppercase">Enterprise Intelligence</p>
-</div>
-</div>
-<div class="px-4 mb-6">
-<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-sm font-bold py-3 rounded-lg hover:bg-opacity-90 transition-colors flex items-center justify-center gap-2 scale-95 active:scale-90 transition-transform">
-<span class="material-symbols-outlined">add</span>
-                New Order
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+    <!-- SideNavBar -->
+    <nav class="hidden md:flex flex-col h-screen py-6 border-r border-outline-variant/40 bg-surface-container-low w-64 fixed left-0 top-0 shadow-xl z-20">
+        <a href="dashboard.html" class="px-6 mb-8 flex items-center space-x-3 text-decoration-none">
+            <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_12px_rgba(255,92,53,0.4)]">
+                <span class="material-symbols-outlined text-on-primary-container text-sm font-bold">domain</span>
+            </div>
+            <div>
+                <h1 class="font-headline-md text-lg font-extrabold text-primary tracking-wide">SupplyChain.AI</h1>
+                <p class="font-label-mono text-[10px] text-secondary opacity-70 uppercase tracking-wider">Enterprise Intelligence</p>
+            </div>
+        </a>
+
+        <div class="px-4 mb-6">
+            <button class="w-full bg-primary-container text-on-primary-container py-2.5 px-4 rounded-lg font-bold text-sm flex items-center justify-center space-x-2 hover:bg-inverse-primary transition-all hover:shadow-[0_0_15px_rgba(255,92,53,0.3)] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>New Order</span>
             </button>
-</div>
-<nav class="flex-1 px-4 space-y-1">
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">dashboard</span>
-                Dashboard
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-3 space-y-1.5 font-['Inter',sans-serif]">
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-headline-md text-sm">Dashboard</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">shopping_cart</span>
-                Orders
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="orders.html">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="font-headline-md text-sm">Orders & Logistics</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">inventory_2</span>
-                Inventory
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-primary font-bold border-r-4 border-primary bg-surface-container-high transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                <span class="font-headline-md text-sm">Inventory</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">factory</span>
-                Suppliers
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="suppliers.html">
+                <span class="material-symbols-outlined">factory</span>
+                <span class="font-headline-md text-sm">Suppliers</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">psychology</span>
-                AI Insights
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="ai-insights.html">
+                <span class="material-symbols-outlined text-tertiary">psychology</span>
+                <span class="font-headline-md text-sm text-tertiary">AI Demand Insights</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">settings</span>
-                Settings
+            <a class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="restock-approval.html">
+                <span class="material-symbols-outlined">fact_check</span>
+                <span class="font-headline-md text-sm">Restock Approvals</span>
             </a>
-</nav>
-<div class="px-4 mt-auto space-y-1">
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">help</span>
-                Support
+        </div>
+
+        <div class="mt-auto px-4 pt-4 border-t border-outline-variant/30 space-y-1 text-sm font-['Inter',sans-serif]">
+            <a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-secondary opacity-70 hover:opacity-100 hover:bg-surface-container-high transition-colors" href="index.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span>Sign Out</span>
             </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim opacity-70 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-mono text-label-mono" href="#">
-<span class="material-symbols-outlined">account_circle</span>
-                Account
-            </a>
-</div>
-</aside>
-<!-- Main Content Area -->
-<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
-<!-- TopAppBar -->
-<header class="flex justify-between items-center px-margin-desktop h-20 w-full bg-surface dark:bg-background border-b border-outline-variant z-40 sticky top-0">
-<div class="flex items-center gap-6">
-<div class="relative hidden md:block w-64">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="w-full bg-surface-container-high text-on-surface rounded-lg pl-10 pr-4 py-2 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-sm text-body-sm" placeholder="Search inventory..." type="text"/>
-</div>
-</div>
-<nav class="hidden md:flex items-center gap-6">
-<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary-container transition-all" href="#">Global View</a>
-<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary-container transition-all" href="#">Analytics</a>
-<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary-container transition-all" href="#">Reports</a>
-</nav>
-<div class="flex items-center gap-4">
-<button class="hidden md:flex items-center gap-2 text-primary font-label-mono text-label-mono uppercase tracking-wider hover:text-primary-container transition-colors">
-                    Restock Approval
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+        <!-- TopAppBar -->
+        <header class="flex justify-between items-center px-4 md:px-8 h-20 w-full bg-surface/90 backdrop-blur-md z-10 sticky top-0 border-b border-outline-variant/40">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-on-surface hover:text-primary p-2 rounded-lg">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
-<div class="w-px h-6 bg-outline-variant mx-2 hidden md:block"></div>
-<button class="text-on-surface-variant hover:text-primary-container transition-all relative">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-container rounded-full"></span>
-</button>
-<button class="text-on-surface-variant hover:text-primary-container transition-all">
-<span class="material-symbols-outlined">settings</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary-container transition-all">
-<span class="material-symbols-outlined">apps</span>
-</button>
-<img alt="Business Owner Avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-2 cursor-pointer" data-alt="Professional headshot of a business executive in a modern corporate setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZfjrLyOF-Td7MkL0S63Mxx3mWUoNX7he_qiZu_VGUz00KmKOtDK-SatIp7PeTgRTLeSmOp1TJ0vZGtQSx2oMbJTaFfx0KMJ_oCBDRaWSWLgamgzE7wC8O7_V49zkFEUIQVnTE_BCi__sikVSXGZ2TXugcBSsCSLov3TT--mUPOJ-kvqRR4kJR_37ke7cnIczqgIf33t5BCRock3bjTU_FNO31PGFfSi2_TlqeLSvFU44NMRVP4OKf"/>
-</div>
-</header>
-<div class="p-margin-desktop flex-1">
-<div class="flex justify-between items-end mb-8">
-<div>
-<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Inventory Analytics</h2>
-<p class="font-body-lg text-body-lg text-secondary">Real-time stock levels and AI-driven demand forecasting.</p>
-</div>
-<div class="flex gap-4">
-<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors font-label-mono text-label-mono uppercase flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">filter_list</span>
-                        Filter
+                <div class="relative hidden sm:block w-72">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                    <input class="w-full bg-surface-container-high border border-outline-variant/50 text-on-surface text-xs rounded-lg pl-9 pr-4 py-2 focus:outline-none focus:border-primary-container transition-all" placeholder="Search SKU, item name, warehouse..." type="text"/>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="window.SupplyChainActions.restockSku('SKU-SEM-404')" class="bg-primary-container text-on-primary-container px-3.5 py-1.5 rounded-lg font-bold text-xs hover:bg-inverse-primary transition-all flex items-center gap-1.5 shadow-md">
+                    <span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+                    <span>Quick Restock</span>
+                </button>
+                <button class="text-on-surface hover:text-primary p-2 rounded-lg transition-colors relative" title="Notifications">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant/60 ml-2 shadow-inner">
+                    <img alt="Alexander Vance" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"/>
+                </div>
+            </div>
+        </header>
+
+        <!-- Inventory Canvas -->
+        <div class="p-4 md:p-8 flex-1 space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-2 border-b border-outline-variant/30">
+                <div>
+                    <h1 class="font-headline-lg text-2xl md:text-3xl font-extrabold text-white">Inventory Intelligence</h1>
+                    <p class="font-body-sm text-sm text-secondary mt-1">Multi-node warehouse SKU balances, safety stock thresholds, and dynamic turnover optimization.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="window.showToast('Inventory Report Exported', 'Stock Valuation & Turnover Summary downloaded.', 'success')" class="flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-high border border-outline-variant/40 rounded-lg text-xs font-mono text-white hover:border-tertiary transition-colors">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        <span>Export CSV</span>
                     </button>
-<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase font-bold hover:bg-opacity-90 transition-colors flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">download</span>
-                        Export
-                    </button>
-</div>
-</div>
-<div class="grid grid-cols-12 gap-gutter">
-<!-- Main Data Table Area -->
-<div class="col-span-12 lg:col-span-9 space-y-gutter">
-<!-- Filters/Quick Actions -->
-<div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-<button class="px-4 py-2 rounded-full bg-surface-container-high border border-primary text-primary font-body-sm text-body-sm whitespace-nowrap">All Locations</button>
-<button class="px-4 py-2 rounded-full bg-surface border border-outline-variant text-secondary hover:text-on-surface transition-colors font-body-sm text-body-sm whitespace-nowrap">High Risk Only</button>
-<button class="px-4 py-2 rounded-full bg-surface border border-outline-variant text-secondary hover:text-on-surface transition-colors font-body-sm text-body-sm whitespace-nowrap">Electronics</button>
-<button class="px-4 py-2 rounded-full bg-surface border border-outline-variant text-secondary hover:text-on-surface transition-colors font-body-sm text-body-sm whitespace-nowrap">Auto Parts</button>
-</div>
-<!-- The Table -->
-<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden ambient-shadow">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low border-b border-outline-variant font-label-mono text-label-mono text-secondary uppercase tracking-wider">
-<th class="p-4 font-medium">Product</th>
-<th class="p-4 font-medium">Current Stock</th>
-<th class="p-4 font-medium">Predicted Demand <span class="material-symbols-outlined text-tertiary align-middle text-[14px] ml-1" title="AI Predicted">psychology</span></th>
-<th class="p-4 font-medium">Days Remaining</th>
-<th class="p-4 font-medium">Stockout Risk</th>
-</tr>
-</thead>
-<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/30">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="p-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-surface-bright rounded flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-secondary">memory</span>
-</div>
-<div>
-<div class="font-semibold text-on-surface">Lithium-ion Battery Pack</div>
-<div class="text-secondary text-[12px] font-label-mono">SKU: BT-992-X</div>
-</div>
-</div>
-</td>
-<td class="p-4 text-on-surface font-label-mono">1,240 units</td>
-<td class="p-4">
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-tertiary">↑ 15%</span>
-<div class="w-16 h-4 bg-surface-bright rounded overflow-hidden flex items-end opacity-70 group-hover:opacity-100 transition-opacity">
-<div class="w-full h-1/3 bg-tertiary opacity-50"></div>
-<div class="w-full h-1/2 bg-tertiary opacity-70"></div>
-<div class="w-full h-3/4 bg-tertiary"></div>
-<div class="w-full h-full bg-tertiary"></div>
-</div>
-</div>
-</td>
-<td class="p-4 font-label-mono text-error">12 days</td>
-<td class="p-4">
-<span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-error-container text-on-error-container uppercase tracking-wider">High</span>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors group">
-<td class="p-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-surface-bright rounded flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-secondary">developer_board</span>
-</div>
-<div>
-<div class="font-semibold text-on-surface">Microcontroller Unit V2</div>
-<div class="text-secondary text-[12px] font-label-mono">SKU: MC-221-A</div>
-</div>
-</div>
-</td>
-<td class="p-4 text-on-surface font-label-mono">8,500 units</td>
-<td class="p-4">
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-secondary">→ 2%</span>
-<div class="w-16 h-4 bg-surface-bright rounded overflow-hidden flex items-end opacity-70 group-hover:opacity-100 transition-opacity">
-<div class="w-full h-1/2 bg-secondary opacity-50"></div>
-<div class="w-full h-1/2 bg-secondary opacity-70"></div>
-<div class="w-full h-1/2 bg-secondary"></div>
-<div class="w-full h-1/2 bg-secondary"></div>
-</div>
-</div>
-</td>
-<td class="p-4 font-label-mono text-on-surface">85 days</td>
-<td class="p-4">
-<span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-surface-container-high text-secondary uppercase tracking-wider">Low</span>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="p-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-surface-bright rounded flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-secondary">sensor_window</span>
-</div>
-<div>
-<div class="font-semibold text-on-surface">Proximity Sensor Array</div>
-<div class="text-secondary text-[12px] font-label-mono">SKU: PS-404-B</div>
-</div>
-</div>
-</td>
-<td class="p-4 text-on-surface font-label-mono">3,120 units</td>
-<td class="p-4">
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-primary-container">↑ 8%</span>
-<div class="w-16 h-4 bg-surface-bright rounded overflow-hidden flex items-end opacity-70 group-hover:opacity-100 transition-opacity">
-<div class="w-full h-1/3 bg-primary-container opacity-50"></div>
-<div class="w-full h-1/2 bg-primary-container opacity-70"></div>
-<div class="w-full h-2/3 bg-primary-container"></div>
-<div class="w-full h-4/5 bg-primary-container"></div>
-</div>
-</div>
-</td>
-<td class="p-4 font-label-mono text-primary-container">24 days</td>
-<td class="p-4">
-<span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-[#3f2a1d] text-primary-container uppercase tracking-wider">Med</span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- AI Recommendation Panel (Right Column) -->
-<div class="col-span-12 lg:col-span-3 space-y-gutter">
-<div class="bg-surface rounded-xl border border-tertiary-container/50 p-6 ambient-shadow relative overflow-hidden">
-<!-- Decorative glow -->
-<div class="absolute -top-10 -right-10 w-32 h-32 bg-tertiary/10 rounded-full blur-3xl pointer-events-none"></div>
-<div class="flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-tertiary">psychology</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">AI Action Required</h3>
-</div>
-<div class="space-y-4">
-<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
-<div class="flex justify-between items-start mb-2">
-<div class="font-label-mono text-label-mono text-error uppercase">Critical Stockout</div>
-<div class="text-[10px] text-tertiary font-label-mono border border-tertiary/30 px-1 rounded">98% CONFIDENCE</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface mb-3">Lithium-ion Battery Pack (BT-992-X) will deplete in 12 days due to unexpected regional demand spike.</p>
-<button class="w-full py-2 bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase font-bold rounded hover:bg-opacity-90 transition-colors">
-                                    Auto-Restock Now
-                                </button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main>
-</body></html>
+                </div>
+            </div>
+
+            <!-- KPI Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div class="bg-surface rounded-xl p-4 border border-outline-variant/40 shadow-lg">
+                    <div class="text-xs text-secondary font-mono uppercase mb-1">Total Valuation</div>
+                    <div class="text-2xl font-extrabold font-['Geist',sans-serif] text-white">$14.8M</div>
+                    <div class="text-[11px] text-tertiary font-mono mt-1">+3.2% vs last quarter</div>
+                </div>
+                <div class="bg-surface rounded-xl p-4 border border-outline-variant/40 shadow-lg">
+                    <div class="text-xs text-secondary font-mono uppercase mb-1">Active SKUs Tracked</div>
+                    <div class="text-2xl font-extrabold font-['Geist',sans-serif] text-white">8,420</div>
+                    <div class="text-[11px] text-secondary font-mono mt-1">Across 6 global nodes</div>
+                </div>
+                <div class="bg-surface rounded-xl p-4 border border-outline-variant/40 shadow-lg">
+                    <div class="text-xs text-secondary font-mono uppercase mb-1">Stockout Vulnerability</div>
+                    <div class="text-2xl font-extrabold font-['Geist',sans-serif] text-error">1 SKU Critical</div>
+                    <div class="text-[11px] text-error font-mono mt-1">Edge TPU (Munich)</div>
+                </div>
+                <div class="bg-surface rounded-xl p-4 border border-outline-variant/40 shadow-lg">
+                    <div class="text-xs text-secondary font-mono uppercase mb-1">Avg Inventory Turnover</div>
+                    <div class="text-2xl font-extrabold font-['Geist',sans-serif] text-tertiary">14.6x/yr</div>
+                    <div class="text-[11px] text-tertiary font-mono mt-1">Top decile efficiency</div>
+                </div>
+            </div>
+
+            <!-- Inventory Data Table -->
+            <div class="bg-surface rounded-2xl border border-outline-variant/40 p-5 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex gap-2">
+                        <button class="px-3 py-1 rounded-full bg-primary-container/20 text-primary border border-primary/30 font-mono text-xs font-bold">ALL SKUS (6)</button>
+                        <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">OPTIMAL (4)</button>
+                        <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">WARNING (1)</button>
+                        <button class="px-3 py-1 rounded-full bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors">CRITICAL LOW (1)</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs font-['Inter',sans-serif]">
+                        <thead>
+                            <tr class="border-b border-outline-variant/30 text-secondary font-mono uppercase tracking-wider">
+                                <th class="py-3 px-4">SKU Code</th>
+                                <th class="py-3 px-4">Item & Category</th>
+                                <th class="py-3 px-4">Warehouse Node</th>
+                                <th class="py-3 px-4">On-Hand Level</th>
+                                <th class="py-3 px-4">Safety Buffer</th>
+                                <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4 text-right">Autonomous Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/20">
+                            <!-- Populated dynamically by supplychain.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="supplychain.js"></script>
+</body>
+</html>

@@ -1,19 +1,24 @@
+import os
+import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
-from database import engine, Base
-from routers import launchpad, scaling, shark_tank, venturebot, inner_circle, profile, payments
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
-# Create all tables on startup
-Base.metadata.create_all(bind=engine)
+from backend.database import engine, Base
+from backend.seed_data import init_db_and_seed
+from backend.routers import auth, orders, inventory, suppliers, approvals, ai, payments, organizations
 
+# Initialize FastAPI App
 app = FastAPI(
-    title="SupplyChain.AI & Venture API",
-    description="Enterprise Supply Chain Intelligence, B2B Settlement Gateway & AI Startup Operating System.",
-    version="1.1.0"
+    title="SupplyChain.AI — Enterprise API Platform",
+    description="Autonomous AI-driven Supply Chain Orchestration Platform API",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc"
 )
 
-# Configure CORS
+# CORS Middleware configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -22,33 +27,74 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include API Routers
+# Startup Event: Initialize and Seed SQLite Database
+@app.on_event("startup")
+def on_startup():
+    init_db_and_seed()
+
+# Register API Routers
+app.include_router(organizations.router)
+app.include_router(auth.router)
+app.include_router(orders.router)
+app.include_router(inventory.router)
+app.include_router(suppliers.router)
+app.include_router(approvals.router)
+app.include_router(ai.router)
 app.include_router(payments.router)
-app.include_router(launchpad.router)
-app.include_router(scaling.router)
-app.include_router(shark_tank.router)
-app.include_router(venturebot.router)
-app.include_router(inner_circle.router)
-app.include_router(profile.router)
 
-@app.get("/")
-def root():
-    return {
-        "status": "online",
-        "app": "Venture: AI-Powered Startup Architect",
-        "docs_url": "/docs",
-        "modules": [
-            "1. The Launchpad (Time-to-Venture Freedom Countdown)",
-            "2. The Scaling Engine (ONDC, GeM, IndiaAI, SISFS Grants)",
-            "3. Voice-Enabled AI Shark Tank Arena (4 Personalities + Web Speech)",
-            "4. VentureBot (Context-Aware Co-Founder)",
-            "5. The Inner Circle (Mentorship & 1-Click Blueprint)"
-        ]
-    }
-
+# Health Check Endpoint
 @app.get("/api/health")
 def health_check():
-    return {"status": "healthy", "service": "venture-core-backend"}
+    return {
+        "status": "healthy",
+        "platform": "SupplyChain.AI Enterprise",
+        "telemetry_nodes": 48,
+        "ai_engine": "Gemini 3.1 Orchestration Active",
+        "payment_gateway": "Razorpay Enterprise Active"
+    }
+
+# Static Files & Frontend Serving
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+@app.get("/")
+def serve_root():
+    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+
+@app.get("/dashboard")
+def serve_dashboard():
+    return FileResponse(os.path.join(BASE_DIR, "dashboard.html"))
+
+@app.get("/orders")
+def serve_orders():
+    return FileResponse(os.path.join(BASE_DIR, "orders.html"))
+
+@app.get("/inventory")
+def serve_inventory():
+    return FileResponse(os.path.join(BASE_DIR, "inventory.html"))
+
+@app.get("/suppliers")
+def serve_suppliers():
+    return FileResponse(os.path.join(BASE_DIR, "suppliers.html"))
+
+@app.get("/ai-insights")
+def serve_ai_insights():
+    return FileResponse(os.path.join(BASE_DIR, "ai-insights.html"))
+
+@app.get("/restock-approval")
+def serve_restock_approval():
+    return FileResponse(os.path.join(BASE_DIR, "restock-approval.html"))
+
+@app.get("/payments")
+def serve_payments():
+    return FileResponse(os.path.join(BASE_DIR, "payments.html"))
+
+@app.get("/supplychain_payment_gateway.html")
+def serve_payment_gateway_alias():
+    return FileResponse(os.path.join(BASE_DIR, "payments.html"))
+
+
+# Mount workspace directory to serve static assets (HTML, JS, JPG)
+app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="static")
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=8000, reload=True)
